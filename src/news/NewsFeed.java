@@ -108,8 +108,70 @@ public class NewsFeed {
             System.out.println("<No posts available>");
             return;
         }
+
+        System.out.println("-------------------------");
+        System.out.println("|      Option Menu      |");
+        System.out.println("-------------------------");
+        System.out.println("| 1) View All Posts     |");
+        System.out.println("| 2) View Message Posts |");
+        System.out.println("| 3) View Photo Posts   |");
+        System.out.println("| 3) View Event Posts   |");
+        System.out.println("-------------------------");
+        int option = getOption(1, 4);
+
+        switch (option) {
+            case 1 -> listAllPost();
+            case 2 -> listMessagePost();
+            case 3 -> listPhotoPost();
+            case 4 -> listEventPost();
+            default -> System.out.println("<Invalid option>");
+        }
+    }
+
+    private void listAllPost() {
         for (int i = 0; i < posts.size(); i++) {
             System.out.println(i + ": " + posts.get(i));
+        }
+    }
+    private void listMessagePost() {
+        for (int i = 0; i < posts.size(); i++) {
+            if (posts.get(i) instanceof MessagePost mp) {
+                System.out.println(i + ": " + posts.get(i));
+            }
+        }
+    }
+    private void listPhotoPost() {
+        for (int i = 0; i < posts.size(); i++) {
+            if (posts.get(i) instanceof PhotoPost pp) {
+                System.out.println(i + ": " + posts.get(i));
+            }
+        }
+    }
+    private void listEventPost() {
+        for (int i = 0; i < posts.size(); i++) {
+            if (posts.get(i) instanceof EventPost ep) {
+                System.out.println(i + ": " + posts.get(i));
+            }
+        }
+    }
+
+    private int getOption(int min, int max) {
+        while (true) {
+            System.out.println("[Enter your option]");
+            if (!input.hasNextInt()) {
+                input.nextLine();
+                System.err.println("<Your option must be an integer>");
+                continue;
+            }
+            int option = input.nextInt();
+            input.nextLine();
+
+            if (option < min || option > max) {
+                System.err.println("<Your option must be in the range>");
+                continue;
+            }
+
+            return option;
         }
     }
 

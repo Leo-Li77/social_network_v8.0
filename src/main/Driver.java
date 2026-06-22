@@ -9,7 +9,7 @@ public class Driver {
 
     public static void main(String[] args) {
         System.out.println("=======================");
-        System.out.println("| Social Network V7.0 |");
+        System.out.println("| Social Network V8.0 |");
         System.out.println("=======================");
 
         Driver driver = new Driver();
@@ -43,7 +43,7 @@ public class Driver {
             option = input.nextInt();
             input.nextLine();
         } catch (Exception e) {
-            input.nextLine(); // 清除无效输入
+            input.nextLine();
             return -1;
         }
         return option;

@@ -29,4 +29,9 @@ public class EventPost extends Post {
         if (parts.length < 4) return null;
         return new EventPost(author, parts[2], Double.parseDouble(parts[3]));
     }
+
+    @Override
+    public String displayCondensed() {
+        return super.getAuthor() + ": Event(" + eventName + ", €" + eventCost + ")";
+    }
 }

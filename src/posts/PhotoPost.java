@@ -29,4 +29,9 @@ public class PhotoPost extends LikedPost {
         pp.setLikes(Integer.parseInt(parts[4]));
         return pp;
     }
+
+    @Override
+    public String displayCondensed() {
+        return super.displayCondensed() + ": Photo(" + caption +  ", " + filename + ")";
+    }
 }
