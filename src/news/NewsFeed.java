@@ -115,7 +115,7 @@ public class NewsFeed {
         System.out.println("| 1) View All Posts     |");
         System.out.println("| 2) View Message Posts |");
         System.out.println("| 3) View Photo Posts   |");
-        System.out.println("| 3) View Event Posts   |");
+        System.out.println("| 4) View Event Posts   |");
         System.out.println("-------------------------");
         int option = getOption(1, 4);
 
